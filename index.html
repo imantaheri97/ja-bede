@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; worker-src blob:; connect-src 'none'; form-action 'none'"
+  />
+  <title>جا بده</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" /><link
+    rel="stylesheet"
+    href="studio.css"
+  />
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="12" fill="#007d72" />
+        <path
+          d="M9 22v8h8m6-20h8v8M10 29l8-8m12-10-8 8"
+          stroke="white"
+          stroke-width="3"
+          stroke-linecap="round"
+        /></svg
+      >جا بده <small>Fit to Upload</small>
+    </div>
+    <nav dir="ltr">
+      <button id="fa" aria-pressed="true">FA</button
+      ><button id="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main>
+    <h1>
+      <span data-t="فایلت رو برای|Get your file"></span>
+      <em data-t="آپلود|ready"></em> <span data-t="آماده کن|to upload"></span>
+    </h1>
+    <div id="tools">
+      <button data-mode="photo" data-t="عکس|Photo"></button>
+      <button data-mode="pdf" data-t="کاهش حجم PDF|Compress PDF"></button>
+      <button data-mode="book" data-t="عکس به PDF|Photos to PDF"></button>
+      <button data-mode="doc" data-t="مدارک و پرسنلی|ID & documents"></button>
+      <button data-mode="check" data-t="بررسی فایل|Upload checker"></button>
+    </div>
+    <p id="hint"></p>
+    <article>
+      <section>
+        <h2><i>1</i><span data-t="انتخاب عکس|Choose a photo"></span></h2>
+        <div id="drop">
+          <div id="empty">
+            <svg class="art" viewBox="0 0 200 142" aria-hidden="true">
+              <circle cx="98" cy="76" r="65" fill="#ddf5ed" />
+              <g stroke="#41ad9d" stroke-width="3" stroke-linecap="round">
+                <path d="M22 54h10m-5-5v10m135-32h12m-6-6v12M38 120h6m-3-3v6" />
+              </g>
+              <rect
+                x="50"
+                y="26"
+                width="108"
+                height="83"
+                rx="10"
+                fill="#86d2c5"
+                transform="rotate(11 104 68)"
+              />
+              <g transform="rotate(-9 95 74)">
+                <rect
+                  x="40"
+                  y="32"
+                  width="111"
+                  height="84"
+                  rx="11"
+                  fill="white"
+                  stroke="#b7e2da"
+                />
+                <clipPath id="frame">
+                  <rect x="47" y="39" width="97" height="70" rx="6" />
+                </clipPath>
+                <g clip-path="url(#frame)">
+                  <path fill="#ccedfa" d="M47 39H144V109H47z" />
+                  <circle cx="73" cy="60" r="10" fill="#ffbc57" />
+                  <path
+                    fill="#43bca5"
+                    d="M46 96L72 76Q77 72 82 76L120 110H46Z"
+                  />
+                  <path
+                    fill="#086c68"
+                    d="M70 110L112 65Q117 60 122 66L146 91V110Z"
+                  />
+                </g>
+              </g>
+              <circle
+                cx="144"
+                cy="104"
+                r="24"
+                fill="#008579"
+                stroke="white"
+                stroke-width="4"
+              />
+              <path
+                d="M144 115V94m-9 9 9-9 9 9"
+                stroke="white"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong data-t="عکس را اینجا رها کن|Drop a photo here"></strong>
+            <small dir="ltr">JPEG · PNG · WebP</small>
+          </div>
+          <div hidden id="loaded">
+            <img id="source" alt="" /><bdi id="name"></bdi
+            ><small id="info" dir="ltr"></small>
+          </div>
+          <div id="pages" hidden></div>
+          <input
+            hidden
+            type="file"
+            id="file"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <button id="pick">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z"
+              /></svg
+            ><span id="pickText"></span>
+          </button>
+        </div>
+      </section>
+      <section>
+        <h2><i>2</i><span data-t="سقف حجم فایل|File size limit"></span></h2>
+        <div id="presets" dir="ltr">
+          <button>100 KB</button><button>200 KB</button><button>500 KB</button
+          ><button>1 MB</button>
+        </div>
+        <label
+          for="size"
+          data-t="یا مقدار دلخواه|Or enter a custom limit"
+        ></label>
+        <div class="row" dir="ltr">
+          <input
+            id="size"
+            inputmode="decimal"
+            value="200"
+            autocomplete="off"
+          /><select id="unit" aria-label="KB / MB">
+            <option>KB</option>
+            <option>MB</option>
+          </select>
+        </div>
+        <small
+          data-t="هر KB برابر ۱٬۰۰۰ بایت و هر MB برابر ۱٬۰۰۰٬۰۰۰ بایت است.|1 KB = 1,000 bytes · 1 MB = 1,000,000 bytes"
+        ></small>
+
+        <div id="pdfSettings" hidden>
+          <label id="paperLabel"
+            ><span data-t="اندازهٔ صفحه|Page size"></span
+            ><select id="paper">
+              <option value="auto" data-t="متناسب با عکس|Match photo"></option>
+              <option>A4</option>
+              <option
+                value="card"
+                data-t="پشت و روی کارت در یک صفحه A4|Card front and back on one A4 sheet"
+              ></option></select
+          ></label>
+          <label class="check" id="flattenLabel"
+            ><input type="checkbox" id="flatten" /><span
+              data-t="تبدیل صفحات به عکس را می‌پذیرم. متن قابل جست‌وجو، لینک‌ها و فرم‌ها از دست می‌روند.|Allow rasterization. Searchable text, links and forms will be lost."
+            ></span
+          ></label>
+          <label class="check" id="grayLabel"
+            ><input type="checkbox" id="gray" /><span
+              data-t="سیاه‌وسفید (طیف خاکستری)|Grayscale"
+            ></span
+          ></label>
+          <label id="pageLimitLabel"
+            ><span
+              data-t="حداکثر تعداد صفحات (اختیاری)|Maximum pages (optional)"
+            ></span
+            ><input id="pageLimit" type="number" min="1"
+          /></label>
+        </div>
+        <div id="custom" hidden>
+          <label id="templateLabel"
+            ><span data-t="قالب قابل ویرایش|Editable preset"></span
+            ><select id="template">
+              <option
+                value="300,400"
+                data-t="عکس پرسنلی · ۳۰۰ × ۴۰۰|Portrait · 300 × 400"
+              ></option>
+              <option
+                value="400,600"
+                data-t="عکس رزومه · ۴۰۰ × ۶۰۰|Résumé · 400 × 600"
+              ></option>
+              <option
+                value="856,540"
+                data-t="کارت شناسایی · ۸۵۶ × ۵۴۰|ID card · 856 × 540"
+              ></option>
+              <option
+                value="0,0"
+                data-t="اسکن آزاد|Free size scan"
+              ></option></select
+          ></label>
+          <div class="dims">
+            <label
+              ><span data-t="عرض دقیق (px)|Exact width (px)"></span
+              ><input id="wide" type="number" min="1" max="8192"
+            /></label>
+            <label
+              ><span data-t="ارتفاع دقیق (px)|Exact height (px)"></span
+              ><input id="tall" type="number" min="1" max="8192"
+            /></label>
+          </div>
+          <label
+            ><span data-t="تطبیق نسبت تصویر|Aspect ratio"></span
+            ><select id="fit">
+              <option
+                value="pad"
+                data-t="حفظ کامل با حاشیه|Fit with padding"
+              ></option>
+              <option
+                value="crop"
+                data-t="برش دستی|Manual crop"
+              ></option></select
+          ></label>
+          <div hidden id="crop">
+            <label
+              ><span data-t="موقعیت افقی|Horizontal position"></span
+              ><input id="cx" type="range" value="50"
+            /></label>
+            <label
+              ><span data-t="موقعیت عمودی|Vertical position"></span
+              ><input id="cy" type="range" value="50" /></label
+            ><label
+              ><span data-t="بزرگ‌نمایی کادر برش|Crop zoom"></span
+              ><input id="zoom" type="range" min="100" max="300" value="100"
+            /></label>
+          </div>
+          <label
+            ><span data-t="چرخش ساعت‌گرد|Clockwise rotation"></span
+            ><select id="angle">
+              <option>0</option>
+              <option>90</option>
+              <option>180</option>
+              <option>270</option>
+            </select></label
+          >
+          <label class="check"
+            ><input type="checkbox" id="opaque" /><span
+              data-t="تصویر بدون شفافیت|Require opaque image"
+            ></span
+          ></label>
+          <div id="marks">
+            <label class="check"
+              ><input type="checkbox" id="mono" /><span
+                data-t="طیف خاکستری|Grayscale"
+              ></span
+            ></label>
+            <label
+              ><span
+                data-t="واترمارک اختیاری (متن یا تاریخ)|Optional watermark or date"
+              ></span
+              ><input id="stamp" maxlength="80" autocomplete="off"
+            /></label>
+            <label class="check"
+              ><input type="checkbox" id="mask" /><span
+                data-t="پوشاندن بخشی از خروجی با رنگ مشکی|Black out an area of the output"
+              ></span
+            ></label>
+            <div hidden id="box" class="dims">
+              <label
+                ><span data-t="از چپ ٪|Left %"></span
+                ><input type="range" id="mx" value="10" max="99" /></label
+              ><label
+                ><span data-t="از بالا ٪|Top %"></span
+                ><input type="range" id="my" value="10" max="99"
+              /></label>
+              <label
+                ><span data-t="عرض ٪|Width %"></span
+                ><input type="range" id="mw" value="40" min="1" /></label
+              ><label
+                ><span data-t="ارتفاع ٪|Height %"></span
+                ><input type="range" id="mh" value="15" min="1"
+              /></label>
+            </div>
+          </div>
+        </div>
+        <label class="check" hidden id="asciiLabel"
+          ><input type="checkbox" id="ascii" /><span
+            data-t="نام فایل با حروف و اعداد انگلیسی|Require ASCII filename"
+          ></span
+        ></label>
+        <div id="audit" aria-live="polite"></div>
+        <details>
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+              <circle cx="9" cy="7" r="2" />
+              <circle cx="15" cy="17" r="2" /></svg
+            ><span data-t="تنظیمات بیشتر|More settings"></span>
+          </summary>
+          <label
+            ><span data-t="فرمت خروجی|Output format"></span
+            ><select id="format">
+              <option value="" data-t="خودکار|Automatic"></option>
+              <option>JPEG</option>
+              <option>PNG</option>
+              <option>WebP</option>
+            </select></label
+          >
+          <label id="bgLabel" hidden
+            ><span
+              data-t="رنگ پس‌زمینه برای جایگزینی شفافیت|Background to replace transparency"
+            ></span
+            ><input type="color" id="bg" value="#ffffff"
+          /></label>
+          <label
+            ><span
+              data-t="حداکثر ضلع بلند (پیکسل، اختیاری)|Maximum long edge (pixels, optional)"
+            ></span
+            ><input type="number" min="1" id="edge"
+          /></label>
+        </details>
+        <label class="check"
+          ><input type="checkbox" id="strip" /><span
+            data-t="حذف فراداده (مکان و اطلاعات دوربین)|Remove metadata (location and camera)"
+          ></span
+        ></label>
+        <button id="go" class="primary">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 18 15 6l3 3L6 21zM12 9l3 3M6 3v5M3.5 5.5h5M19 14v6m-3-3h6M20 2v3m-1.5-1.5h3"
+            /></svg
+          ><span data-t="آماده‌سازی عکس|Prepare photo"></span>
+        </button>
+      </section>
+    </article>
+    <div id="status" role="status"></div>
+    <aside hidden id="result">
+      <div class="pair">
+        <figure>
+          <strong data-t="قبل|Before"></strong><img id="before" alt="" />
+          <figcaption dir="ltr"></figcaption>
+        </figure>
+        <figure>
+          <strong data-t="بعد|After"></strong><img id="after" alt="" />
+          <figcaption dir="ltr"></figcaption>
+        </figure>
+      </div>
+      <p id="delta"></p>
+      <a id="save" class="primary" data-t="دانلود عکس|Download photo"></a>
+    </aside>
+    <footer>
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 12l2.5 2.5 5-5" /></svg
+      ><span
+        data-t="پردازش فقط روی دستگاه شما انجام می‌شود. هیچ فایلی ارسال یا ذخیره نمی‌شود.|Processed only on your device. No file is sent or stored."
+      ></span>
+    </footer>
+  </main>
+  <script src="engine.js"></script>
+  <script src="vendor.js"></script>
+  <script src="studio.js"></script>
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</html>
