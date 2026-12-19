@@ -1,5 +1,7 @@
 # جا بده
 
+**[اجرای آنلاین جا بده](https://imantaheri97.github.io/ja-bede/)**
+
 سقف حجم را مشخص کنید و عکس یا PDF آمادهٔ آپلود بگیرید. پردازش روی دستگاه شما انجام می‌شود و حساب کاربری لازم نیست.
 
 [دانلود ZIP نسخهٔ آزمایشی](https://github.com/imantaheri97/ja-bede/archive/refs/tags/v0.6.0-beta.1.zip) · [یادداشت انتشار](https://github.com/imantaheri97/ja-bede/releases/tag/v0.6.0-beta.1) · [English edition](https://github.com/imantaheri97/fit-to-upload)
