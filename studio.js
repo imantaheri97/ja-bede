@@ -4,7 +4,7 @@ let mode = "photo",
   checking = false;
 const hints = {
   photo:
-    "یک عکس انتخاب کن تا با حفظ نسبت تصویر به سقف حجم برسد.|Fit one photo to a size limit without stretching it.",
+    "تا ۲۰ عکس، در مجموع ۳۰ مگابایت. سقف حجم برای هر عکس جداگانه است.|Choose up to 20 photos, 30 MB total. The size limit applies to each photo.",
   doc: "یک قالب انتخاب کن و کادر نهایی را ببین. برای مدرک چندصفحه‌ای از «عکس به PDF» استفاده کن.|Choose a preset and review the framing. Use Photos to PDF for multi-page documents.",
   check:
     "شرایط سایت مقصد را وارد کن. نتیجهٔ بررسی قبل و بعد از اصلاح نمایش داده می‌شود.|Enter the upload rules to check the file before and after conversion.",
@@ -24,6 +24,7 @@ pickType.innerHTML =
   '<option value="image" data-t="عکس|Photo"></option><option>PDF</option>';
 $("drop").before(pickType);
 function setup(next, keep = false) {
+  resetBatch();
   mode = next;
   checking = mode === "check";
   if (!keep) pickType.value = "image";
@@ -43,7 +44,7 @@ function setup(next, keep = false) {
   for (const b of document.querySelectorAll("#tools button"))
     b.setAttribute("aria-pressed", b.dataset.mode === mode);
   pickType.hidden = !checking;
-  $("file").multiple = mode === "book";
+  $("file").multiple = mode === "book" || canBatch();
   $("file").accept =
     pdfMode && mode !== "book"
       ? "application/pdf"
@@ -93,9 +94,9 @@ function applyTemplate() {
   $("tall").value = +h || "";
   $("format").value = "JPEG";
 }
-function options() {
-  let w = input.width,
-    h = input.height;
+function options(meta = input) {
+  let w = meta.width,
+    h = meta.height;
   const angle = +$("angle").value;
   if (angle % 180) [w, h] = [h, w];
   const a = +$("wide").value,

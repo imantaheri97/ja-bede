@@ -17,6 +17,15 @@ function imageEngine(validateOnly = false, port = self) {
     return c;
   }
   let file, bitmap, alpha, kind;
+  async function thumbnail(image) {
+    const scale = Math.min(1, 360 / Math.max(image.width, image.height));
+    const c = canvasFor(
+      Math.max(1, Math.round(image.width * scale)),
+      Math.max(1, Math.round(image.height * scale)),
+    );
+    c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
+    return c.convertToBlob({ type: "image/png" });
+  }
   function check(w, h) {
     if (!w || !h) throw "bad";
     if (w * h > 16000000 || Math.max(w, h) > 8192) throw "large";
@@ -210,6 +219,7 @@ function imageEngine(validateOnly = false, port = self) {
         alpha = hasAlpha();
         postMessage({
           id,
+          thumb: data.preview ? await thumbnail(bitmap) : null,
           input: {
             width: bitmap.width,
             height: bitmap.height,
@@ -219,7 +229,7 @@ function imageEngine(validateOnly = false, port = self) {
         });
       } else {
         const output = await fit(data);
-        if (data.frame) {
+        if (data.frame || data.preview) {
           const old = bitmap,
             oldKind = kind;
           bitmap = await createImageBitmap(output.blob);
@@ -228,6 +238,7 @@ function imageEngine(validateOnly = false, port = self) {
           output.width = bitmap.width;
           output.height = bitmap.height;
           output.format = kind;
+          if (data.preview) output.thumb = await thumbnail(bitmap);
           bitmap.close();
           bitmap = old;
           kind = oldKind;

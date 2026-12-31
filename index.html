@@ -112,6 +112,21 @@
             ><small id="info" dir="ltr"></small>
           </div>
           <div id="pages" hidden></div>
+          <div id="batch" hidden>
+            <div class="batch-head">
+              <b id="batchCount"></b>
+              <button id="clearBatch" data-t="حذف همه|Clear all"></button>
+            </div>
+            <div id="queue"></div>
+          </div>
+          <input
+            type="file"
+            id="moreFiles"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+          <button hidden id="append" data-t="افزودن عکس|Add photos"></button>
           <input
             hidden
             type="file"
@@ -333,9 +348,18 @@
             /></svg
           ><span data-t="آماده‌سازی عکس|Prepare photo"></span>
         </button>
+        <button
+          id="cancelBatch"
+          hidden
+          data-t="توقف پردازش|Cancel processing"
+        ></button>
       </section>
     </article>
     <div id="status" role="status"></div>
+    <aside hidden id="batchResult">
+      <a class="primary" id="zip" download="fit-photos.zip" hidden></a>
+      <div id="comparisons"></div>
+    </aside>
     <aside hidden id="result">
       <div class="pair">
         <figure>
@@ -362,5 +386,6 @@
   <script src="vendor.js"></script>
   <script src="studio.js"></script>
   <script src="pdf.js"></script>
+  <script src="batch.js"></script>
   <script src="app.js"></script>
 </html>

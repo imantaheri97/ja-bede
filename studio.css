@@ -158,3 +158,111 @@ input[type="range"] {
   font-weight: 800;
   color: #162c40;
 }
+#batch {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.batch-head,
+.queued {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  font-size: 14px;
+}
+.batch-head {
+  margin: 0 0 10px;
+}
+#batch button {
+  padding: 6px 10px;
+  flex: none;
+  font-size: 13px;
+}
+#queue {
+  max-height: 340px;
+  overflow: auto;
+}
+.queued {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+.queued div {
+  flex: 1;
+  min-width: 0;
+}
+.queued img {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  margin: 0;
+}
+#queue small {
+  font-size: 12px;
+  margin: 2px 0 0;
+  text-align: match-parent;
+}
+#queue button {
+  font: 20px Arial;
+}
+#queue .issue {
+  color: #ac3421;
+}
+#queue .done,
+.comparison a {
+  color: var(--green);
+}
+#cancelBatch,
+#append {
+  margin-top: 8px;
+}
+#append {
+  margin: 0 0 8px;
+  color: var(--green);
+}
+#zip {
+  max-width: 380px;
+  margin: auto;
+}
+#comparisons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.comparison {
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.comparison bdi {
+  font-weight: 700;
+}
+.comparison img {
+  height: 140px;
+}
+.comparison figcaption {
+  font-size: 12px;
+}
+.comparison a {
+  display: inline-block;
+  padding: 8px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  #queue {
+    max-height: 250px;
+  }
+  .queued img {
+    width: 42px;
+    height: 48px;
+  }
+  .comparison img {
+    height: 112px;
+  }
+}
